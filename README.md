@@ -47,7 +47,7 @@ Das Formular nutzt [FormSubmit](https://formsubmit.co/) (kostenlos, ohne Anmeldu
 - [ ] Impressum (`impressum.html`) mit Anschrift ausfüllen
 - [ ] Datenschutzerklärung (`datenschutz.html`) prüfen
 - [ ] Angaben prüfen (4K, 48 h Express-Lieferung im Intro)
-- [ ] Beispielvideos durch eigene ersetzen (die Videos in `videos/` sind KI-generiert mit Google Gemini und nur Platzhalter, sie dürfen nicht als echte Referenzen ausgegeben werden)
+- [ ] Restliche Beispielvideos durch eigene ersetzen (Barbershop ist echt) (die Videos in `videos/` sind KI-generiert mit Google Gemini und nur Platzhalter, sie dürfen nicht als echte Referenzen ausgegeben werden)
 - [ ] Formular einmal testen und bei FormSubmit bestätigen
 
 ## Lizenz

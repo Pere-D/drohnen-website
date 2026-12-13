@@ -4,8 +4,9 @@
   var C = window.SITE_CONFIG || {};
 
   var KATEGORIEN = {
+    geschaefte: "Geschäfte",
     immobilien: "Immobilien",
-    gewerbe: "Gewerbe",
+    gewerbe: "Unternehmen",
     events: "Events",
     landschaft: "Landschaft"
   };
@@ -16,7 +17,7 @@
     if (v) el.textContent = v;
   });
   if (C.firmenname && C.firmenname !== "Firmenname") {
-    document.title = C.firmenname + " · Drohnenaufnahmen für Immobilien & Unternehmen";
+    document.title = C.firmenname + " · Drohnenvideos für Geschäfte, Unternehmen & Events";
   }
   // Grosser Schriftzug im Footer: Grösse an die Breite anpassen
   var word = document.querySelector(".footer__word");

@@ -39,39 +39,44 @@ window.SITE_CONFIG = {
   // Eigenes Video: Datei in den Ordner "videos" legen und z.B.
   // "videos/showreel.mp4" eintragen.
   heroVideo: [
-    "videos/haus-abendlicht.mp4"
+    "videos/barbershop.mp4"
   ],
   // Standbild, das angezeigt wird, bis das Video geladen ist:
-  heroPoster: "img/haus-abendlicht.jpg",
+  heroPoster: "img/barbershop.jpg",
 
   // Eigenes Hero-Video fürs Handy (Hochformat). Ideal ist ein echtes
   // 9:16-Video. Bei einem Querformat-Video bestimmt "heroAusschnittMobil",
   // welcher Teil gezeigt wird ("0% 50%" = links, "100% 50%" = rechts).
-  heroVideoMobil: ["videos/see-wohnanlage.mp4"],
-  heroPosterMobil: "img/see-wohnanlage.jpg",
-  heroAusschnittMobil: "80% 50%",
+  heroVideoMobil: ["videos/barbershop.mp4"],
+  heroPosterMobil: "img/barbershop.jpg",
+  heroAusschnittMobil: "35% 50%",
 
   // --- Portfolio ----------------------------------------------
   // Jeder Eintrag ist eine Kachel in der Galerie.
   //  titel:     Überschrift der Kachel
-  //  kategorie: "immobilien" | "gewerbe" | "events" | "landschaft"
+  //  kategorie: "geschaefte" | "gewerbe" | "landschaft" | "events" | "immobilien"
   //  video:     Pfad zur MP4-Datei (z.B. "videos/haus-1.mp4") oder Link
   //  youtube:   ALTERNATIV zu "video": YouTube-ID (der Teil nach "v=")
   //  platzhalter: true = Hinweis "Beispielvideo" wird angezeigt.
   //               Auf false setzen bzw. löschen, sobald echte Videos drin sind.
   portfolio: [
     {
-      titel: "Einfamilienhaus im Abendlicht",
-      kategorie: "immobilien",
-      video: "videos/haus-abendlicht.mp4",
-      vorschaubild: "img/haus-abendlicht.jpg",
+      titel: "Barbershop: Flug durch den Salon",
+      kategorie: "geschaefte",
+      video: "videos/barbershop.mp4",
+      vorschaubild: "img/barbershop.jpg",
+      platzhalter: false
+    },
+    {
+      titel: "Seeufer im Abendlicht",
+      kategorie: "landschaft",
+      video: "https://assets.mixkit.co/videos/31967/31967-720.mp4",
       platzhalter: true
     },
     {
-      titel: "Wohnanlage am See",
-      kategorie: "immobilien",
-      video: "videos/see-wohnanlage.mp4",
-      vorschaubild: "img/see-wohnanlage.jpg",
+      titel: "Burg & Ausflugsziel",
+      kategorie: "landschaft",
+      video: "https://assets.mixkit.co/videos/31462/31462-720.mp4",
       platzhalter: true
     },
     {
@@ -82,39 +87,35 @@ window.SITE_CONFIG = {
       platzhalter: true
     },
     {
+      titel: "Ortschaft im Winter",
+      kategorie: "landschaft",
+      video: "https://assets.mixkit.co/videos/31943/31943-720.mp4",
+      platzhalter: true
+    },
+    {
       titel: "Stadtpanorama",
       kategorie: "gewerbe",
       video: "https://assets.mixkit.co/videos/28355/28355-720.mp4",
       platzhalter: true
     },
     {
-      titel: "Hafen & Skyline bei Sonnenuntergang",
-      kategorie: "gewerbe",
-      video: "https://assets.mixkit.co/videos/28363/28363-720.mp4",
-      platzhalter: true
-    },
-    {
-      titel: "Windpark & Infrastruktur",
-      kategorie: "gewerbe",
-      video: "https://assets.mixkit.co/videos/31472/31472-720.mp4",
-      platzhalter: true
-    },
-    {
-      titel: "Ortschaft im Winter",
+      titel: "Wohnanlage am See",
       kategorie: "immobilien",
-      video: "https://assets.mixkit.co/videos/31943/31943-720.mp4",
+      video: "videos/see-wohnanlage.mp4",
+      vorschaubild: "img/see-wohnanlage.jpg",
       platzhalter: true
     },
     {
-      titel: "Burg & Ausflugsziel",
-      kategorie: "landschaft",
-      video: "https://assets.mixkit.co/videos/31462/31462-720.mp4",
+      titel: "Einfamilienhaus im Abendlicht",
+      kategorie: "immobilien",
+      video: "videos/haus-abendlicht.mp4",
+      vorschaubild: "img/haus-abendlicht.jpg",
       platzhalter: true
     },
     {
-      titel: "Seeufer im Abendlicht",
+      titel: "Hafen & Skyline bei Sonnenuntergang",
       kategorie: "landschaft",
-      video: "https://assets.mixkit.co/videos/31967/31967-720.mp4",
+      video: "https://assets.mixkit.co/videos/28363/28363-720.mp4",
       platzhalter: true
     }
   ]
