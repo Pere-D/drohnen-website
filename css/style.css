@@ -176,7 +176,7 @@ p { margin: 0 0 1em; }
 /* ---------- Split / Vorteile ---------- */
 .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .split--reverse { grid-template-columns: 1fr 1.1fr; }
-.split__text > p { color: var(--muted); }
+.split__text > p:not(.eyebrow) { color: var(--muted); }
 .checklist { list-style: none; padding: 0; margin: 1.5rem 0 0; }
 .checklist li { position: relative; padding-left: 2rem; margin-bottom: .7rem; font-weight: 600; }
 .checklist li::before {
