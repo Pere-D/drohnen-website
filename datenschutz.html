@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutzerklärung</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav is-scrolled" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo"><span data-cfg="firmenname">Firmenname</span></a>
+      <a href="index.html" class="btn btn--ghost btn--sm">Zurück zur Startseite</a>
+    </div>
+  </header>
+  <main class="legal">
+    <div class="container container--narrow">
+      <h1>Datenschutzerklärung</h1>
+      <p class="note">Platzhalter: Diese Vorlage ist ein Ausgangspunkt und keine Rechtsberatung. Bitte vor dem Livegang prüfen, z.B. mit einem kostenlosen Datenschutz-Generator, und Anschrift ergänzen. Punkt 5 stimmt erst, wenn die Beispielvideos (aktuell von mixkit.co geladen) durch eigene ersetzt sind.</p>
+
+      <h2>1. Verantwortlicher</h2>
+      <p><span data-cfg="firmenname">Firmenname</span>, <span data-cfg="inhaber">Vorname Nachname</span>, Straße Hausnummer, PLZ Ort, E-Mail: <span data-cfg="email">kontakt@example.com</span></p>
+
+      <h2>2. Hosting</h2>
+      <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, USA). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, um die Seite auszuliefern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und stabilen Bereitstellung).</p>
+
+      <h2>3. Kontaktformular</h2>
+      <p>Wenn Sie das Kontaktformular nutzen, werden Ihre Angaben (Name, E-Mail, ggf. Telefon, Firma, Ort und Nachricht) über den Dienst FormSubmit (formsubmit.co) an uns per E-Mail weitergeleitet. Wir verwenden die Daten ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Die Daten werden gelöscht, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+
+      <h2>4. Kontakt per E-Mail, Telefon oder WhatsApp</h2>
+      <p>Wenn Sie uns per E-Mail, Telefon oder WhatsApp kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage. Bei WhatsApp gelten zusätzlich die Datenschutzbestimmungen der WhatsApp Ireland Ltd.</p>
+
+      <h2>5. Videos</h2>
+      <p>Die Videos auf dieser Seite werden von unserem eigenen Webspace geladen. Falls YouTube-Videos eingebunden sind, werden diese erst nach Klick und im erweiterten Datenschutzmodus (youtube-nocookie.com) geladen.</p>
+
+      <h2>6. Cookies und Tracking</h2>
+      <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Tools. Schriftarten werden lokal ausgeliefert.</p>
+
+      <h2>7. Ihre Rechte</h2>
+      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine erteilte Einwilligung jederzeit zu widerrufen. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <nav class="footer__links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script>
+    document.querySelectorAll("[data-cfg]").forEach(function (el) {
+      var v = (window.SITE_CONFIG || {})[el.getAttribute("data-cfg")];
+      if (v) el.textContent = v;
+    });
+  </script>
+</body>
+</html>
