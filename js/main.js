@@ -105,7 +105,7 @@
 
   var about = document.getElementById("about-video");
   if (about) {
-    var aboutSrc = C.ueberMichVideo || "https://assets.mixkit.co/videos/44708/44708-720.mp4";
+    var aboutSrc = C.ueberMichVideo || "videos/pilot.mp4";
     withFallback(about, aboutSrc);
   }
 
@@ -116,7 +116,7 @@
   items.forEach(function (item, i) {
     var tile = document.createElement("button");
     tile.type = "button";
-    tile.className = "tile reveal" + (i % 6 === 0 ? " is-big" : "");
+    tile.className = "tile reveal" + (item.gross ? " is-big" : "") + (item.hochformat ? " is-tall" : "");
     tile.dataset.kategorie = item.kategorie || "";
     tile.setAttribute("aria-label", "Video abspielen: " + item.titel);
 

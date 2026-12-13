@@ -39,17 +39,20 @@ window.SITE_CONFIG = {
   // Eigenes Video: Datei in den Ordner "videos" legen und z.B.
   // "videos/showreel.mp4" eintragen.
   heroVideo: [
-    "videos/barbershop.mp4"
+    "videos/hero-showreel.mp4"
   ],
   // Standbild, das angezeigt wird, bis das Video geladen ist:
-  heroPoster: "img/barbershop.jpg",
+  heroPoster: "img/hero-showreel.jpg",
 
-  // Eigenes Hero-Video fürs Handy (Hochformat). Ideal ist ein echtes
-  // 9:16-Video. Bei einem Querformat-Video bestimmt "heroAusschnittMobil",
-  // welcher Teil gezeigt wird ("0% 50%" = links, "100% 50%" = rechts).
-  heroVideoMobil: ["videos/barbershop.mp4"],
-  heroPosterMobil: "img/barbershop.jpg",
-  heroAusschnittMobil: "35% 50%",
+  // Eigenes Hero-Video fürs Handy (Hochformat 9:16). Bei einem
+  // Querformat-Video bestimmt "heroAusschnittMobil", welcher Teil
+  // gezeigt wird ("0% 50%" = links, "100% 50%" = rechts).
+  heroVideoMobil: ["videos/barbershop-hochformat.mp4"],
+  heroPosterMobil: "img/barbershop-hochformat.jpg",
+  heroAusschnittMobil: "50% 50%",
+
+  // Video im Abschnitt "Über mich":
+  ueberMichVideo: "videos/pilot.mp4",
 
   // --- Portfolio ----------------------------------------------
   // Jeder Eintrag ist eine Kachel in der Galerie.
@@ -57,9 +60,19 @@ window.SITE_CONFIG = {
   //  kategorie: "geschaefte" | "gewerbe" | "landschaft" | "events" | "immobilien"
   //  video:     Pfad zur MP4-Datei (z.B. "videos/haus-1.mp4") oder Link
   //  youtube:   ALTERNATIV zu "video": YouTube-ID (der Teil nach "v=")
-  //  platzhalter: true = Hinweis "Beispielvideo" wird angezeigt.
+  //  gross:     true = grosse Kachel (z.B. fürs Showreel)
+  //  hochformat: true = hohe Kachel für Videos im Hochformat (9:16)
+  //  platzhalter: true = Hinweis "Beispiel" wird angezeigt.
   //               Auf false setzen bzw. löschen, sobald echte Videos drin sind.
   portfolio: [
+    {
+      titel: "Showreel: Best of 2026",
+      kategorie: "landschaft",
+      video: "videos/showreel-2026.mp4",
+      vorschaubild: "img/showreel-2026.jpg",
+      gross: true,
+      platzhalter: false
+    },
     {
       titel: "Barbershop: Flug durch den Salon",
       kategorie: "geschaefte",
@@ -68,16 +81,27 @@ window.SITE_CONFIG = {
       platzhalter: false
     },
     {
-      titel: "Seeufer im Abendlicht",
-      kategorie: "landschaft",
-      video: "https://assets.mixkit.co/videos/31967/31967-720.mp4",
-      platzhalter: true
+      titel: "Barbershop: Am Spiegel",
+      kategorie: "geschaefte",
+      video: "videos/barbershop-spiegel.mp4",
+      vorschaubild: "img/barbershop-spiegel.jpg",
+      platzhalter: false
     },
     {
-      titel: "Burg & Ausflugsziel",
-      kategorie: "landschaft",
-      video: "https://assets.mixkit.co/videos/31462/31462-720.mp4",
-      platzhalter: true
+      titel: "Café: Aussenansicht",
+      kategorie: "geschaefte",
+      video: "videos/cafe-aussen.mp4",
+      vorschaubild: "img/cafe-aussen.jpg",
+      hochformat: true,
+      platzhalter: false
+    },
+    {
+      titel: "Barbershop: Reel im Hochformat",
+      kategorie: "geschaefte",
+      video: "videos/barbershop-hochformat.mp4",
+      vorschaubild: "img/barbershop-hochformat.jpg",
+      hochformat: true,
+      platzhalter: false
     },
     {
       titel: "Firmensitz mit Logistikhalle",
@@ -87,35 +111,10 @@ window.SITE_CONFIG = {
       platzhalter: true
     },
     {
-      titel: "Ortschaft im Winter",
-      kategorie: "landschaft",
-      video: "https://assets.mixkit.co/videos/31943/31943-720.mp4",
-      platzhalter: true
-    },
-    {
-      titel: "Stadtpanorama",
-      kategorie: "gewerbe",
-      video: "https://assets.mixkit.co/videos/28355/28355-720.mp4",
-      platzhalter: true
-    },
-    {
       titel: "Wohnanlage am See",
       kategorie: "immobilien",
       video: "videos/see-wohnanlage.mp4",
       vorschaubild: "img/see-wohnanlage.jpg",
-      platzhalter: true
-    },
-    {
-      titel: "Einfamilienhaus im Abendlicht",
-      kategorie: "immobilien",
-      video: "videos/haus-abendlicht.mp4",
-      vorschaubild: "img/haus-abendlicht.jpg",
-      platzhalter: true
-    },
-    {
-      titel: "Hafen & Skyline bei Sonnenuntergang",
-      kategorie: "landschaft",
-      video: "https://assets.mixkit.co/videos/28363/28363-720.mp4",
       platzhalter: true
     }
   ]

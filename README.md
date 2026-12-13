@@ -29,7 +29,7 @@ Farben und Schriften stehen oben in `css/style.css` (`--signal` ist die Akzentfa
 
 Alternativ YouTube: `youtube: "VIDEO-ID"` statt `video`.
 
-Die aktuellen Beispielvideos sind kostenlose Stock-Clips von [Mixkit](https://mixkit.co/) (Mixkit Free License) und nur Platzhalter.
+Echte Aufnahmen: Showreel, Barbershop (3 Clips), Café. Platzhalter (KI-generiert mit Google Gemini, als "Beispiel" markiert): Firmensitz, Wohnanlage am See.
 
 ## Kontaktformular einrichten (einmalig)
 
