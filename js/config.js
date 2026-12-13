@@ -61,15 +61,17 @@ window.SITE_CONFIG = {
       platzhalter: true
     },
     {
-      titel: "Ortschaft im Winter",
+      titel: "Wohnanlage am See",
       kategorie: "immobilien",
-      video: "https://assets.mixkit.co/videos/31943/31943-720.mp4",
+      video: "videos/see-wohnanlage.mp4",
+      vorschaubild: "img/see-wohnanlage.jpg",
       platzhalter: true
     },
     {
-      titel: "Ferienhäuser im Grünen",
-      kategorie: "immobilien",
-      video: "https://assets.mixkit.co/videos/2788/2788-720.mp4",
+      titel: "Firmensitz mit Logistikhalle",
+      kategorie: "gewerbe",
+      video: "videos/firma.mp4",
+      vorschaubild: "img/firma.jpg",
       platzhalter: true
     },
     {
@@ -88,6 +90,12 @@ window.SITE_CONFIG = {
       titel: "Windpark & Infrastruktur",
       kategorie: "gewerbe",
       video: "https://assets.mixkit.co/videos/31472/31472-720.mp4",
+      platzhalter: true
+    },
+    {
+      titel: "Ortschaft im Winter",
+      kategorie: "immobilien",
+      video: "https://assets.mixkit.co/videos/31943/31943-720.mp4",
       platzhalter: true
     },
     {
