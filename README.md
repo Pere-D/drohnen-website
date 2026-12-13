@@ -19,7 +19,7 @@ Fast alles steht in **`js/config.js`**:
 Die Datei lässt sich direkt auf GitHub bearbeiten: Datei öffnen, Stift-Symbol, ändern, "Commit changes". Nach ca. 1 Minute ist die Seite aktualisiert.
 
 Texte zu Leistungen, Ablauf, FAQ und "Über mich" stehen direkt in `index.html`.
-Farben stehen oben in `css/style.css` (`--accent` ist die Akzentfarbe).
+Farben und Schriften stehen oben in `css/style.css` (`--signal` ist die Akzentfarbe, `--ground` der helle Hintergrund, `--ink` das Schwarz). Schriften: Archivo und JetBrains Mono, lokal eingebunden (keine Google-Server).
 
 ## Eigene Videos einbauen
 
@@ -46,7 +46,7 @@ Das Formular nutzt [FormSubmit](https://formsubmit.co/) (kostenlos, ohne Anmeldu
 - [ ] Kontaktdaten in `config.js`
 - [ ] Impressum (`impressum.html`) mit Anschrift ausfüllen
 - [ ] Datenschutzerklärung (`datenschutz.html`) prüfen
-- [ ] Angaben im Hero und bei den Zahlen prüfen (4K, 48 h Lieferung, versichert)
+- [ ] Angaben prüfen (4K, 48 h Express-Lieferung im Intro)
 - [ ] Beispielvideos durch eigene ersetzen (die Videos in `videos/` sind KI-generiert mit Google Gemini und nur Platzhalter, sie dürfen nicht als echte Referenzen ausgegeben werden)
 - [ ] Formular einmal testen und bei FormSubmit bestätigen
 

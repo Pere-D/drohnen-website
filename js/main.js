@@ -18,6 +18,18 @@
   if (C.firmenname && C.firmenname !== "Firmenname") {
     document.title = C.firmenname + " · Drohnenaufnahmen für Immobilien & Unternehmen";
   }
+  // Grosser Schriftzug im Footer: Grösse an die Breite anpassen
+  var word = document.querySelector(".footer__word");
+  function fitWord() {
+    if (!word) return;
+    word.style.fontSize = "100px";
+    var ratio = word.clientWidth / word.scrollWidth;
+    word.style.fontSize = Math.min(100 * ratio * 0.98, 320) + "px";
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWord);
+  fitWord();
+  window.addEventListener("resize", fitWord);
+
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -67,6 +79,24 @@
     hero.load();
   }
 
+  /* ---------- Sucher-Einblendungen ---------- */
+  var osdTime = document.getElementById("osd-time");
+  var osdAlt = document.getElementById("osd-alt");
+  if (osdTime && hero) {
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    setInterval(function () {
+      var t = Math.floor(hero.currentTime || 0);
+      osdTime.textContent = "00:" + pad(Math.floor(t / 60)) + ":" + pad(t % 60);
+    }, 500);
+  }
+  if (osdAlt) {
+    // Die Höhe sinkt beim Scrollen, als würde die Drohne landen
+    window.addEventListener("scroll", function () {
+      var h = Math.max(0, 120 - window.scrollY / 8);
+      osdAlt.textContent = h.toFixed(0);
+    }, { passive: true });
+  }
+
   var about = document.getElementById("about-video");
   if (about) {
     var aboutSrc = C.ueberMichVideo || "https://assets.mixkit.co/videos/44708/44708-720.mp4";
@@ -80,39 +110,48 @@
   items.forEach(function (item, i) {
     var tile = document.createElement("button");
     tile.type = "button";
-    tile.className = "tile reveal";
+    tile.className = "tile reveal" + (i % 6 === 0 ? " is-big" : "");
     tile.dataset.kategorie = item.kategorie || "";
-    tile.dataset.index = i;
     tile.setAttribute("aria-label", "Video abspielen: " + item.titel);
+
+    var frame = document.createElement("span");
+    frame.className = "tile__frame";
+    tile.appendChild(frame);
 
     if (item.youtube) {
       var img = document.createElement("img");
       img.src = "https://i.ytimg.com/vi/" + item.youtube + "/hqdefault.jpg";
       img.alt = ""; img.loading = "lazy";
-      tile.appendChild(img);
+      frame.appendChild(img);
     } else if (item.video) {
       var v = document.createElement("video");
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
       if (item.vorschaubild) v.poster = item.vorschaubild;
       withFallback(v, item.video + "#t=1");
-      tile.appendChild(v);
+      frame.appendChild(v);
       // Vorschau läuft beim Darüberfahren mit der Maus
       tile.addEventListener("mouseenter", function () { v.play().catch(function () {}); });
       tile.addEventListener("mouseleave", function () { v.pause(); });
     }
 
+    var rec = document.createElement("span");
+    rec.className = "tile__rec";
+    rec.textContent = "PLAY";
+    frame.appendChild(rec);
+
     if (item.platzhalter) {
       var badge = document.createElement("span");
       badge.className = "tile__badge";
-      badge.textContent = "Beispielvideo";
-      tile.appendChild(badge);
+      badge.textContent = "Beispiel";
+      frame.appendChild(badge);
     }
 
-    tile.insertAdjacentHTML("beforeend",
-      '<span class="tile__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>' +
-      '<span class="tile__info"><span class="tile__cat"></span><span class="tile__title"></span></span>');
-    tile.querySelector(".tile__cat").textContent = KATEGORIEN[item.kategorie] || item.kategorie || "";
-    tile.querySelector(".tile__title").textContent = item.titel || "";
+    var cap = document.createElement("span");
+    cap.className = "tile__cap";
+    var t = document.createElement("span"); t.className = "tile__title"; t.textContent = item.titel || "";
+    var c = document.createElement("span"); c.className = "tile__cat"; c.textContent = KATEGORIEN[item.kategorie] || item.kategorie || "";
+    cap.appendChild(t); cap.appendChild(c);
+    tile.appendChild(cap);
 
     tile.addEventListener("click", function () { openLightbox(item); });
     gallery.appendChild(tile);
@@ -177,21 +216,26 @@
   /* ---------- Navigation ---------- */
   var nav = document.getElementById("nav");
   var toggle = nav.querySelector(".nav__toggle");
-  function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 40); }
+  function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > window.innerHeight - 80); }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   toggle.addEventListener("click", function () {
     var open = nav.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Schliessen" : "Menü";
   });
   nav.querySelectorAll(".nav__menu a").forEach(function (a) {
     a.addEventListener("click", function () {
       nav.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "Menü";
     });
   });
 
   /* ---------- Einblend-Animation ---------- */
+  document.querySelectorAll(".index__row, .route__stops li, .facts li, .faq details, .intro__text, .head h2").forEach(function (el) {
+    el.classList.add("reveal");
+  });
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
@@ -199,15 +243,14 @@
         if (en.isIntersecting) {
           en.target.classList.add("is-visible");
           io.unobserve(en.target);
-          if (en.target.id === "about-video" || en.target.querySelector("#about-video")) about.play().catch(function () {});
         }
       });
     }, { threshold: 0.12 });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
-    if (about && !reduceMotion) about.play().catch(function () {});
   }
+  if (about && !reduceMotion) about.play().catch(function () {});
 
   /* ---------- Kontaktformular (FormSubmit.co) ---------- */
   var form = document.getElementById("contact-form");

@@ -13,10 +13,10 @@ window.SITE_CONFIG = {
 
   // --- Kontakt -------------------------------------------------
   // Telefonnummer so, wie sie angezeigt werden soll:
-  telefonAnzeige: "+49 000 000 00 00",
+  telefonAnzeige: "+41 00 000 00 00",
   // Telefonnummer international, nur Ziffern, ohne +, ohne Leerzeichen
   // (wird für den Anruf-Link und für WhatsApp genutzt):
-  telefonInternational: "490000000000",
+  telefonInternational: "41000000000",
   email: "kontakt@example.com",
   // Vorausgefüllter Text, wenn jemand auf "WhatsApp" klickt:
   whatsappText: "Hallo, ich interessiere mich für Drohnenaufnahmen.",
