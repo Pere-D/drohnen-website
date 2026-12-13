@@ -69,12 +69,17 @@
   var hero = document.getElementById("hero-video");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (hero && C.heroVideo && C.heroVideo.length) {
-    C.heroVideo.forEach(function (src) {
+    // Auf Handys (Hochformat) ein eigenes Video zeigen
+    var mobil = window.matchMedia("(max-aspect-ratio: 4/5)").matches && C.heroVideoMobil && C.heroVideoMobil.length;
+    var quellen = mobil ? C.heroVideoMobil : C.heroVideo;
+    var poster = mobil ? (C.heroPosterMobil || C.heroPoster) : C.heroPoster;
+    if (mobil && C.heroAusschnittMobil) hero.style.objectPosition = C.heroAusschnittMobil;
+    quellen.forEach(function (src) {
       var s = document.createElement("source");
       s.src = src; s.type = "video/mp4";
       hero.appendChild(s);
     });
-    if (C.heroPoster) hero.poster = C.heroPoster;
+    if (poster) hero.poster = poster;
     if (reduceMotion) hero.removeAttribute("autoplay");
     hero.load();
   }

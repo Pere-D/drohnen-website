@@ -44,6 +44,13 @@ window.SITE_CONFIG = {
   // Standbild, das angezeigt wird, bis das Video geladen ist:
   heroPoster: "img/haus-abendlicht.jpg",
 
+  // Eigenes Hero-Video fürs Handy (Hochformat). Ideal ist ein echtes
+  // 9:16-Video. Bei einem Querformat-Video bestimmt "heroAusschnittMobil",
+  // welcher Teil gezeigt wird ("0% 50%" = links, "100% 50%" = rechts).
+  heroVideoMobil: ["videos/see-wohnanlage.mp4"],
+  heroPosterMobil: "img/see-wohnanlage.jpg",
+  heroAusschnittMobil: "80% 50%",
+
   // --- Portfolio ----------------------------------------------
   // Jeder Eintrag ist eine Kachel in der Galerie.
   //  titel:     Überschrift der Kachel
