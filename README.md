@@ -47,7 +47,7 @@ Das Formular nutzt [FormSubmit](https://formsubmit.co/) (kostenlos, ohne Anmeldu
 - [ ] Impressum (`impressum.html`) mit Anschrift ausfüllen
 - [ ] Datenschutzerklärung (`datenschutz.html`) prüfen
 - [ ] Angaben im Hero und bei den Zahlen prüfen (4K, 48 h Lieferung, versichert)
-- [ ] Beispielvideos durch eigene ersetzen
+- [ ] Beispielvideos durch eigene ersetzen (die Videos in `videos/` sind KI-generiert mit Google Gemini und nur Platzhalter, sie dürfen nicht als echte Referenzen ausgegeben werden)
 - [ ] Formular einmal testen und bei FormSubmit bestätigen
 
 ## Lizenz

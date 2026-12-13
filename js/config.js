@@ -39,9 +39,10 @@ window.SITE_CONFIG = {
   // Eigenes Video: Datei in den Ordner "videos" legen und z.B.
   // "videos/showreel.mp4" eintragen.
   heroVideo: [
-    "https://assets.mixkit.co/videos/28133/28133-720.mp4",
-    "https://assets.mixkit.co/videos/28133/28133-360.mp4"
+    "videos/haus-abendlicht.mp4"
   ],
+  // Standbild, das angezeigt wird, bis das Video geladen ist:
+  heroPoster: "img/haus-abendlicht.jpg",
 
   // --- Portfolio ----------------------------------------------
   // Jeder Eintrag ist eine Kachel in der Galerie.
@@ -53,9 +54,10 @@ window.SITE_CONFIG = {
   //               Auf false setzen bzw. löschen, sobald echte Videos drin sind.
   portfolio: [
     {
-      titel: "Wohnhaus & Nachbarschaft",
+      titel: "Einfamilienhaus im Abendlicht",
       kategorie: "immobilien",
-      video: "https://assets.mixkit.co/videos/28133/28133-720.mp4",
+      video: "videos/haus-abendlicht.mp4",
+      vorschaubild: "img/haus-abendlicht.jpg",
       platzhalter: true
     },
     {

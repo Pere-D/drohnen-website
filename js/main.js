@@ -62,6 +62,7 @@
       s.src = src; s.type = "video/mp4";
       hero.appendChild(s);
     });
+    if (C.heroPoster) hero.poster = C.heroPoster;
     if (reduceMotion) hero.removeAttribute("autoplay");
     hero.load();
   }
