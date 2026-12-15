@@ -25,7 +25,7 @@
   --mute: #5f5e58;
   --line: rgba(13, 13, 12, 0.18);
   --line-d: rgba(233, 232, 227, 0.16);
-  --signal: #ff4f00;      /* Signalorange */
+  --signal: #c25a2e;      /* gedämpftes Orange */
   --wa: #25d366;
   --pad: clamp(1.25rem, 4vw, 3.5rem);
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
