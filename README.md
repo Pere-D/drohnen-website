@@ -19,7 +19,7 @@ Fast alles steht in **`js/config.js`**:
 Die Datei lässt sich direkt auf GitHub bearbeiten: Datei öffnen, Stift-Symbol, ändern, "Commit changes". Nach ca. 1 Minute ist die Seite aktualisiert.
 
 Texte zu Leistungen, Ablauf, FAQ und "Über mich" stehen direkt in `index.html`.
-Farben und Schriften stehen oben in `css/style.css` (`--signal` ist die Akzentfarbe, `--ground` der helle Hintergrund, `--ink` das Schwarz). Schriften: Archivo und JetBrains Mono, lokal eingebunden (keine Google-Server).
+Farben und Schriften stehen oben in `css/style.css` (dunkles Farbschema: `--ground` ist der Hintergrund, `--ink` die Schrift, `--signal` der Akzent, `--rec` der rote REC-Punkt). Die Animationen (Cursor, Scroll-Effekte, Video-Vorschau bei den Leistungen) stecken in `js/fx.js` und schalten sich bei "Bewegung reduzieren" automatisch ab. Schriften: Archivo und JetBrains Mono, lokal eingebunden (keine Google-Server).
 
 ## Eigene Videos einbauen
 
