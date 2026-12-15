@@ -22,13 +22,55 @@
     setTimeout(function () { document.body.classList.add("is-loaded"); }, 80);
   }
 
-  /* Abschnittstitel: Inhalt in eine Hülle, die von unten aufgedeckt wird */
-  document.querySelectorAll(".head h2").forEach(function (h) {
+  /* ---------- Beobachter: Klasse is-visible, sobald etwas ins Bild kommt ---------- */
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("is-visible"); seen.unobserve(en.target); }
+    });
+  }, { threshold: 0.2 });
+
+  /* Grosse Titel: Inhalt in eine Hülle, die von unten aufgedeckt wird */
+  document.querySelectorAll(".head h2, .pilot h2, .contact h2").forEach(function (h) {
     var wrap = document.createElement("span");
     wrap.className = "h2in";
     while (h.firstChild) wrap.appendChild(h.firstChild);
     h.appendChild(wrap);
+    seen.observe(h);
   });
+  var word = document.querySelector(".footer__word");
+  if (word) seen.observe(word);
+
+  /* ---------- Intro: Wörter leuchten beim Scrollen nacheinander auf ---------- */
+  var intro = document.querySelector(".intro__text");
+  var introWords = [];
+  if (intro) {
+    intro.classList.add("is-split");
+    (function wrapWords(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+            var w = document.createElement("span");
+            w.className = "w"; w.textContent = t;
+            frag.appendChild(w); introWords.push(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) { wrapWords(n); }
+      });
+    })(intro);
+  }
+
+  /* ---------- Ablauf: Fluglinie zeichnet sich beim Scrollen ---------- */
+  var routeMap = document.querySelector(".route__map");
+  var routeLine = document.querySelector(".route__line");
+  var routeStops = document.querySelectorAll(".route__stops li");
+
+  function progressOf(el, start, end) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight;
+    return Math.max(0, Math.min(1, (vh * start - r.top) / (vh * (start - end))));
+  }
 
   /* ---------- Hero: Video zoomt beim Scrollen, Text gleitet weg ---------- */
   var hero = document.querySelector(".hero");
@@ -62,6 +104,16 @@
         heroContent.style.transform = "translate3d(0," + (-p * 90) + "px,0)";
         heroContent.style.opacity = String(1 - p * 1.1);
       }
+    }
+    if (introWords.length) {
+      var lit = Math.round(progressOf(intro, 0.85, 0.3) * introWords.length);
+      for (var k = 0; k < introWords.length; k++) introWords[k].classList.toggle("on", k < lit);
+    }
+
+    if (routeMap) {
+      var rp = progressOf(routeMap, 0.85, 0.35);
+      if (routeLine) routeLine.style.clipPath = "inset(-20px " + ((1 - rp) * 100).toFixed(2) + "% -20px 0)";
+      for (var j = 0; j < routeStops.length; j++) routeStops[j].classList.toggle("is-passed", rp >= j / routeStops.length + 0.02);
     }
     requestAnimationFrame(loop);
   }
