@@ -43,6 +43,8 @@ window.SITE_CONFIG = {
   ],
   // Standbild, das angezeigt wird, bis das Video geladen ist:
   heroPoster: "img/hero-showreel.jpg",
+  // Abspielgeschwindigkeit des Hero-Videos (1 = normal, 0.6 = langsamer):
+  heroTempo: 0.6,
 
   // Eigenes Hero-Video fürs Handy (Hochformat 9:16). Bei einem
   // Querformat-Video bestimmt "heroAusschnittMobil", welcher Teil

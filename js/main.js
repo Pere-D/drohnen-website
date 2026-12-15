@@ -81,6 +81,10 @@
       hero.appendChild(s);
     });
     if (poster) hero.poster = poster;
+    var tempo = C.heroTempo || 1;
+    var setTempo = function () { hero.playbackRate = tempo; };
+    hero.addEventListener("loadedmetadata", setTempo);
+    hero.addEventListener("play", setTempo);
     if (reduceMotion) hero.removeAttribute("autoplay");
     hero.load();
   }
